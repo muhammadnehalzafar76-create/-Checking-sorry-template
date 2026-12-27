@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorry Laraib 🥺</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffdbe6;--card:#fffafc;--ink:#4a2340;--hot:#e8477a;--soft:#ffc2d4}
+@media(prefers-color-scheme:dark){:root{--bg:#2b1428;--card:#3d1f39;--ink:#ffe6ef;--hot:#ff6f9c;--soft:#6b3358}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 18px/1.55 'Baloo 2',system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px 16px;overflow-x:hidden;text-align:center}
+main{width:100%;max-width:400px;position:relative;z-index:1}
+.pookie{width:150px;height:130px;margin:30px auto 8px;position:relative;background:#fff;border-radius:50% 50% 45% 45%;box-shadow:inset 0 -12px 0 #ffe1ea;animation:bob 2s ease-in-out infinite;cursor:pointer}
+.pookie:before,.pookie:after{content:"";position:absolute;top:-10px;width:44px;height:44px;border-radius:50%;background:#fff;z-index:-1}
+.pookie:before{left:8px}.pookie:after{right:8px}
+.eye{position:absolute;top:48px;width:18px;height:22px;border-radius:50%;background:#35182d;animation:blink 3.5s infinite}
+.eye:after{content:"";position:absolute;top:4px;left:4px;width:7px;height:7px;border-radius:50%;background:#fff}
+.l{left:40px}.r{right:40px}
+.cheek{position:absolute;top:72px;width:24px;height:13px;border-radius:50%;background:#ff9bb8}
+.cheek.l{left:18px}.cheek.r{right:18px}
+.mouth{position:absolute;top:80px;left:63px;width:24px;height:12px;border-top:4px solid #35182d;border-radius:50%}
+.happy .mouth{border-top:0;border-bottom:4px solid #35182d;top:72px}
+.tear{position:absolute;top:70px;left:45px;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#6ec6ff;animation:drop 1.6s infinite}
+.happy .tear{display:none}
+h1{font-size:2.3rem;font-weight:800;line-height:1.15;margin:8px 0 16px}
+.card{background:var(--card);border:3px solid var(--soft);border-radius:28px;padding:22px 20px;min-height:170px}
+button{font:700 1.05rem 'Baloo 2',system-ui,sans-serif;width:100%;border:0;border-radius:99px;padding:13px;margin-top:12px;background:var(--hot);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:3px solid var(--soft)}
+a{display:inline-block;margin-top:12px;color:var(--hot);font-weight:800}
+.f{position:fixed;bottom:-40px;animation:up linear forwards;pointer-events:none}
+@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes drop{to{transform:translateY(38px);opacity:0}}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.f{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="pookie" id="p"><span class="eye l"></span><span class="eye r"></span><span class="cheek l"></span><span class="cheek r"></span><span class="mouth"></span><span class="tear"></span></div>
+  <h1>Sorry, Laraib 🥺🎀</h1>
+  <div class="card"><p id="t" aria-live="polite"></p><div id="b"></div></div>
+</main>
+<script>
+// Apne alfaaz yahan badal sakte ho
+const pages=[
+ "Mujhe pata hai tum mujh se naraz ho, aur wajah meri harkatein hain. 😔",
+ "Maine tumhe baatein nahi batayin, ya bhool gaya. Tumhe laga hoga ke tum meri priority nahi ho. Is ki zimmedari meri hai. 💔",
+ "Ab se koshish karunga ke zaroori baatein khud bataun, aur yaad rakhne ke liye likh liya karun. 📝✨",
+ "Maafi dena ya na dena tumhara faisla hai. Koi pressure nahi. Bas hamara bond mere liye bohat qeemti hai. 🤍🧸"
+];
+const t=document.getElementById('t'),b=document.getElementById('b'),p=document.getElementById('p');
+let i=0;
+function btn(label,fn,cls){const x=document.createElement('button');x.textContent=label;x.onclick=fn;if(cls)x.className=cls;b.appendChild(x)}
+function show(){
+  t.textContent=pages[i];b.innerHTML='';
+  if(i<pages.length-1) btn("Aage parho 💌",()=>{i++;show()});
+  else{
+    btn("Theek hai, baat karte hain 🌷",()=>end("Shukriya Laraib 🥹 Main dhyan se sununga.","Theek hai, baat karte hain 🌷",true));
+    btn("Mujhe thora time chahiye 🕊️",()=>end("Bilkul. Jitna time chahiye lo, main samajhta hun. 🤍","Mujhe thora time chahiye 🕊️",false),'alt');
+  }
+}
+function end(msg,reply,happy){
+  t.textContent=msg;b.innerHTML='';
+  const a=document.createElement('a');a.href="https://wa.me/?text="+encodeURIComponent(reply);a.textContent="Nehal ko WhatsApp pe batao 💬";b.appendChild(a);
+  if(happy){p.classList.add('happy');for(let k=0;k<30;k++)float()}
+}
+function float(){
+  const e=document.createElement('span');e.className='f';e.textContent=['💗','🌸','🧸','🎀','✨','🐰'][Math.random()*6|0];
+  e.style.left=Math.random()*95+'vw';e.style.fontSize=18+Math.random()*20+'px';e.style.animationDuration=4+Math.random()*4+'s';
+  document.body.appendChild(e);setTimeout(()=>e.remove(),8000);
+}
+setInterval(float,700);p.onclick=()=>{for(let k=0;k<8;k++)float()};show();
+</script>
+</body>
+</html>
